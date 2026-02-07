@@ -1,0 +1,74 @@
+[project]
+name = "payment-service-thp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "celery>=5.6.2",
+    "django==5.2.3",
+    "djangorestframework>=3.16.1",
+    "gunicorn>=25.0.3",
+    "psycopg[binary]>=3.3.2",
+    "python-dotenv>=1.2.1",
+    "redis>=7.1.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".hg",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "venv",
+    "migrations", # Миграции часто нарушают правила, их не трогаем
+]
+
+[tool.ruff.lint]
+# Включаем правила:
+# E, W - стандартные ошибки стиля (pycodestyle)
+# F - поиск багов (pyflakes)
+# I - сортировка импортов (isort)
+# UP - обновление синтаксиса (pyupgrade) - например, превращает List[str] в list[str]
+# B - поиск вероятных багов (flake8-bugbear)
+# S - безопасность (flake8-bandit) - важно для финтеха!
+# DJ - специфичные правила для Django (flake8-django)
+select = ["E", "W", "F", "I", "UP", "B", "S", "DJ"]
+
+# Игнорируем конфликтующие или лишние правила
+ignore = [
+    "D", # Docstrings (если не требуются жестко)
+]
+
+[tool.ruff.lint.per-file-ignores]
+# В тестах можно использовать assert (S101) и магические числа
+"**/tests/*" = ["S101", "S105"] 
+# В файлах настроек часто используются стандартные пароли или ключи
+"**/settings.py" = ["S105"]
+
+[tool.ruff.lint.isort]
+# Группируем свои приложения отдельно от сторонних библиотек
+known-first-party = ["config", "payouts"]
+
+[dependency-groups]
+dev = [
+    "prek>=0.3.2",
+    "ruff>=0.15.0",
+]

@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables
+.env
+
+# Virtual Environment (uv создает его тут)
+.venv/
+
+# Django
+db.sqlite3
+media/
+static/
+
+# IDE
+.idea/
+.vscode/
